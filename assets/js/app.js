@@ -129,7 +129,7 @@ function header(o){
     ? '<button class="backlink" onclick="history.length>1?history.back():location.href=\'index.html\'">'+I.back+' Voltar</button>'
     : '<button class="icon-btn burger" aria-label="menu">'+I.burger+'</button>';
   const searchBox = o.search!==false
-    ? '<div class="search">'+I.search+'<input value="'+esc(o.q||'')+'" placeholder="Pesquisar sobre Manual, Síndromes ou Protocolos" onkeydown="if(event.key===\'Enter\')location.href=\'pesquisa.html?q=\'+encodeURIComponent(this.value)"></div>'
+    ? '<div class="search">'+I.search+'<input value="'+esc(o.q||'')+'" placeholder="Pesquisar sobre Manual, Síndromes ou Protocolos" onkeydown="if(event.key===\'Enter\')location.href=\'pesquisa.html?q=\'+encodeURIComponent(this.value)+(new URLSearchParams(location.search).get(\'testadores\')===\'1\'?\'&testadores=1\':\'\')"></div>'
     : '';
   return '<header class="hdr"><div class="hdr-top">'+back+
     '<span class="crumb">'+esc(o.crumb||'')+'</span><span class="spacer"></span>'+

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestor de Conteúdos (ligado) — Manual de Surtos · INS</title>
+<title>Gestor de Conteúdos — Manual de Surtos · INS</title>
 <style>:root{--azul:#0f5b78;--azul2:#0b465d;--verde:#1f8a5b;--verde2:#166b46;--laranja:#c9762a;--vermelho:#b4402f;--cinza:#f4f6f8;--linha:#e2e8ec;--txt:#1c2b33;--txt2:#5a6b74;--sombra:0 1px 3px rgba(10,40,60,.08),0 4px 16px rgba(10,40,60,.06)}*{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);background:var(--cinza);font-size:15px;line-height:1.5}button{font-family:inherit;cursor:pointer;border:0;border-radius:8px;font-size:14px;padding:9px 14px;font-weight:600}button:disabled{opacity:.5;cursor:not-allowed}.btn-p{background:var(--azul);color:#fff}.btn-g{background:var(--verde);color:#fff}.btn-o{background:#fff;color:var(--azul);border:1.5px solid var(--linha)}.btn-w{background:var(--laranja);color:#fff}.btn-r{background:#fff;color:var(--vermelho);border:1.5px solid #e9cfc9}input,select,textarea{font-family:inherit;font-size:14px;padding:9px 11px;border:1.5px solid var(--linha);border-radius:8px;width:100%;background:#fff}textarea{resize:vertical;line-height:1.55}label{font-weight:600;font-size:13px;color:var(--txt2);display:block;margin:0 0 5px}.wrap{max-width:520px;margin:0 auto;padding:24px}.card{background:#fff;border-radius:14px;box-shadow:var(--sombra);padding:22px;margin-bottom:16px}h1{font-size:20px;margin:0 0 4px}.mut{color:var(--txt2);font-size:13px}.badge{display:inline-block;border-radius:20px;padding:3px 10px;font-size:11.5px;font-weight:700}.pub{background:#e5f4ec;color:var(--verde2)}.rev{background:#fdf3e2;color:var(--laranja)}.rasc{background:#eef1f3;color:var(--txt2)}.aprov{background:#e6eefb;color:#2b5bb4}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.top{background:#fff;border-bottom:1px solid var(--linha);padding:11px 18px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:10}.top h2{font-size:16px;margin:0;flex:1}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11.5px;text-transform:uppercase;color:var(--txt2);padding:9px 14px;border-bottom:1px solid var(--linha)}td{padding:10px 14px;border-bottom:1px solid var(--linha);font-size:14px}tr:hover td{background:#fafcfd}.field{margin-bottom:12px}.pill{background:#eef6f9;color:var(--azul);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--txt);color:#fff;padding:11px 20px;border-radius:10px;font-size:13.5px;font-weight:600;z-index:80;transition:.3s;opacity:0}.toast.show{transform:translateX(-50%) translateY(0);opacity:1}.hide{display:none!important}.hint{background:#fff7e8;border-left:4px solid var(--laranja);border-radius:8px;padding:11px 14px;font-size:13px;color:#7a5a17;margin-bottom:14px}.ok-banner{background:#e5f4ec;border-left:4px solid var(--verde);border-radius:8px;padding:9px 13px;font-size:13px;color:var(--verde2);margin-bottom:12px}a{color:var(--azul)}
 .login-bg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
  background:linear-gradient(160deg,#0f5b78 0%,#0b465d 55%,#08313f 100%)}
@@ -19,7 +19,7 @@
 </head>
 <body>
 
-<div id="cfg" class="wrap">
+<p id="cms-loading" role="status" style="padding:24px">A verificar o acesso ao gestor…</p><div id="cfg" class="wrap hide">
   <div class="card">
     <h1>Ligar ao Supabase</h1>
     <p class="mut">Cole os dados do seu projecto Supabase (Project Settings &rarr; API). Ficam guardados neste navegador.</p>
@@ -70,7 +70,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/validation-access.js?v=20261124"></script>
+<script src="assets/js/validation-access.js?v=20261130"></script>
 <script>
 var CFG_KEY='ins_supabase_cfg';
 /* ===== CONFIGURAÇÃO FIXA (para a equipa não ter de configurar) =====
@@ -87,7 +87,7 @@ var FIELDS=[
 ['protocolo_investigacao','Protocolo de investigação'],['colheita_manuseio_amostras','Colheita e manuseio de amostras para o diagnóstico laboratorial']
 ];
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2800);}
-function show(id){['cfg','login','recuperar','trocar','app'].forEach(function(x){document.getElementById(x).classList.toggle('hide',x!==id);});}
+function show(id){var loading=document.getElementById('cms-loading');if(loading)loading.hidden=true;['cfg','login','recuperar','trocar','app'].forEach(function(x){document.getElementById(x).classList.toggle('hide',x!==id);});}
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function mensagemEstadoEditorial(etapa,estado){
 var mensagens={revisao:{rascunho:'Revisão: aguarda submissão.',revisao:'Em revisão.',aprovado:'Revisão concluída.',publicado:'Conteúdo já publicado.'},publicacao:{rascunho:'Publicação: aguarda submissão e aprovação.',revisao:'Publicação: aguarda aprovação.',aprovado:'Pronto para publicação.',publicado:'Conteúdo já publicado.'}};
@@ -718,7 +718,7 @@ document.getElementById('content').innerHTML=
 '<button class="btn-o" onclick="render()">Voltar ao gestor</button>'+
 '</div></div>';
 }
-window.addEventListener('load', initSb);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSb,{once:true});else initSb();
 </script>
 </body>
 </html>

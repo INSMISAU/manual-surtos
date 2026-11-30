@@ -1,0 +1,18 @@
+/* Responsive desktop reading. The approved mobile layout and all contents remain unchanged. */
+@media(min-width:1024px){
+ :root{--maxw:920px}
+ body .app{max-width:920px}
+ body .app>.body{padding-left:48px;padding-right:48px}
+ body .academy-return-nav{max-width:920px}
+ body .tabbar{max-width:920px}
+ body .mnav{max-width:920px}
+ body .fab-nav{right:max(18px,calc(50% - 446px));bottom:92px}
+ body .fab{right:max(18px,calc(50% - 440px))}
+ .app .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+ .app .syn .nm{font-size:13px;line-height:1.4}
+ .app .content,.app .keys,.app .casebox,.app .gbox{line-height:1.7}
+ .app .content p,.app .content li{font-size:15px}
+ .app .fig img,.app .disease-hero img{max-height:440px;object-fit:contain}
+ .app .page-title{line-height:1.2}
+ .app .synhero{max-width:720px;margin-left:auto;margin-right:auto}
+}

@@ -1,11 +1,12 @@
 /* Service Worker — Manual de Surtos INS
    Mostra SEMPRE a versao mais recente com internet (acaba com os "varios refreshes")
    e funciona offline. Sobe CACHE_VERSION quando publicares (v5 -> v6). */
-const CACHE_VERSION = "surtos-final-v202-validacao-20261130";
+const CACHE_VERSION = "surtos-final-v203-fecho-validacao-20261130";
 const CACHE_PREFIX = "ins-manual:" + new URL(self.registration.scope).pathname + ":";
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 const CORE = [
+  "./assets/css/desktop.css?v=20261130",
   "./ajuda.html",
   "./assets/js/validation-access.js?v=20261130",
   "./assets/js/academy-return.js",
